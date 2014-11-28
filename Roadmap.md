@@ -1,6 +1,7 @@
 ## Roadmap
 
 - Tests
+- Plunkr Examples
 - Lifecycle events
 - Better cache invalidation
 - Inheritance
