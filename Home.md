@@ -1,0 +1,1 @@
+modelFactory - A light-weight model layer that bridges the gap between some of the features that are common with SPA.
