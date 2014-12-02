@@ -1,5 +1,3 @@
-#### The Factory
-
 **Simple Definition**
 
 A basic model definition.
