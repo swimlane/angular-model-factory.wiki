@@ -93,7 +93,7 @@ module.factory('AnimalModel', function($modelFactory){
             
             // anything with $ prefix is attached to instance
             '$copy': {
-                type: 'POST',
+                method: 'POST',
                 url: 'stlouis/zoo/copy',
                 
                 // overrides the root url
