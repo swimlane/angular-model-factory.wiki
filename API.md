@@ -21,9 +21,14 @@ A advanced definition that demonstrates all scenarios.
 ```javascript
 var module = angular.module('services.zoo', ['modelFactory']);
 
+module.config(function($modelFactoryProvider}{
+     $modelFactoryProvider.defaultOptions.prefix = 'api';
+});
+
 module.factory('AnimalModel', function($modelFactory){
 
-    var model = $modelFactory('api/zoo', {
+    // url will be: `api/zoo` since we added the prefix
+    var model = $modelFactory('zoo', {
     
         // the default primary key
         pk: 'id',
