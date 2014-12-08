@@ -1,4 +1,6 @@
-**Simple Definition**
+#### Example Definitions
+
+**Simple**
 
 A basic model definition.
 
@@ -12,7 +14,7 @@ module.factory('AnimalModel', function($modelFactory){
 return module;
 ```
 
-**Advanced Definition**
+**Advanced**
 
 A advanced definition that demonstrates all scenarios.
 
