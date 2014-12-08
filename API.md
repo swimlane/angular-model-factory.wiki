@@ -141,6 +141,20 @@ module.factory('AnimalModel', function($modelFactory){
 });
 ```
 
+**Provider**
+
+You can use the provider pattern to set default options like:
+
+```javascript
+var module = angular.module('services.zoo', ['modelFactory']);
+
+module.config(function($modelFactoryProvider){
+  modelFactoryProvider.defaultOptions.stripTrailingSlashes = false;
+});
+
+return module;
+```
+
 #### Controller Usage
 
 ```javascript
