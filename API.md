@@ -155,7 +155,9 @@ module.config(function($modelFactoryProvider){
 return module;
 ```
 
-#### Controller Usage
+#### Example Usages
+
+**Controller**
 
 ```javascript
 module.controller('ZooCtrl', function ($scope, AnimalModel) {
@@ -182,7 +184,7 @@ module.controller('ZooCtrl', function ($scope, AnimalModel) {
 });
 ```
     
-#### Example Requests
+**Example Requests**
     
     //-> api/zoo/345234
     return AnimalsModel.get(id);
@@ -196,7 +198,7 @@ module.controller('ZooCtrl', function ($scope, AnimalModel) {
     //-> api/zoo?name=panda
     return AnimalsModel.query({ name: 'panda' });
     
-#### UI-Router resolves
+**UI-Router resolves**
 
 ```javascript
 $stateProvider.state('zoo', {
@@ -212,7 +214,7 @@ $stateProvider.state('zoo', {
 });
 ```
     
-#### Lists
+**Lists**
 
 ```javascript
 module.controller('ZooCtrl', function ($scope, AnimalModel, animals) {
