@@ -151,7 +151,11 @@ You can use the provider pattern to set default options like:
 var module = angular.module('services.zoo', ['modelFactory']);
 
 module.config(function($modelFactoryProvider){
-  modelFactoryProvider.defaultOptions.stripTrailingSlashes = false;
+  // all models will now strip trailing slashes
+  $modelFactoryProvider.defaultOptions.stripTrailingSlashes = false;
+
+  // all models will now be prefixed by 'api'
+  $modelFactoryProvider.defaultOptions.prefix = 'api';
 });
 
 return module;
