@@ -186,7 +186,7 @@ module.controller('ZooCtrl', function ($scope, AnimalModel) {
 });
 ```
     
-**Example Requests**
+**Requests**
     
     //-> api/zoo/345234
     return AnimalsModel.get(id);
@@ -200,7 +200,7 @@ module.controller('ZooCtrl', function ($scope, AnimalModel) {
     //-> api/zoo?name=panda
     return AnimalsModel.query({ name: 'panda' });
     
-**UI-Router resolves**
+**UI-Router**
 
 ```javascript
 $stateProvider.state('zoo', {
