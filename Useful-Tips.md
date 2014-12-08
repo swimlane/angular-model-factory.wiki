@@ -43,3 +43,6 @@ The `$pending` attribute on the model can be used to easily disable a button whi
 ```
   
 when completed the `$pending` state will be set to false re-enabling the button.
+
+**Prefixes**
+Prefixes allow you to set global url prefixes.  If defined ALL models will inherit this prefix unless you override it in the options OR use the custom overrideUrl property in the action.
