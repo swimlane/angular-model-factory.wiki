@@ -34,7 +34,7 @@ or with RequireJS like:
 
 - Add `modelFactory` to your module like:
 
-	var app = angular.module('myapp', ['modelFactory'])
+		var app = angular.module('myapp', ['modelFactory'])
 
 - Enjoy magic ;)
 
