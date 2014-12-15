@@ -1,8 +1,41 @@
 ## Installing
 
 - `bower install model-factory --save`
-- Include `bower_components/dist/model-factory-bundle.js` in your app
-- Add `modelFactory` to your module
+
+This will install `model-factory` and the dependencies; `deep-diff` and `uri-templates`.  Include these in your application either manually like:
+
+        <script data-main="main" src="bower_components/deep-diff/index.js"></script>
+        <script data-main="main" src="bower_components/uri-templates/uri-templates.js"></script>
+        <script data-main="main" src="bower_components/model-factory/dist/model-factory.js"></script>
+
+or with RequireJS like:
+
+	require.config({
+		paths: {
+			angular: 'bower_components/angular/angular',
+			'deep-diff': 'bower_components/deep-diff/index',
+			'uri-templates': 'bower_components/uri-templates/uri-templates',
+			'model-factory': 'bower_components/model-factory/dist/model-factory'
+		},
+		shim: {
+			angular: {
+				exports: 'angular'
+			},
+			'deep-diff': {
+				exports: 'DeepDiff'
+			},
+			'model-factory': [
+				'angular',
+				'uri-templates',
+				'deep-diff'
+			]
+		}
+	});
+
+- Add `modelFactory` to your module like:
+
+	var app = angular.module('myapp', ['modelFactory'])
+
 - Enjoy magic ;)
 
 
@@ -11,8 +44,6 @@
 - Angular >= 1.3
 - deep-diff
 - uri-templates
-
-NOTE: You will need to include deep-diff and uri-templates references; you can use the bundled src if you want to include them all by default.
 
 ## Other Solutions
 
