@@ -4,9 +4,9 @@
 
 This will install `model-factory` and the dependencies; `deep-diff` and `uri-templates`.  Include these in your application either manually like:
 
-        <script data-main="main" src="bower_components/deep-diff/index.js"></script>
-        <script data-main="main" src="bower_components/uri-templates/uri-templates.js"></script>
-        <script data-main="main" src="bower_components/model-factory/dist/model-factory.js"></script>
+	<script data-main="main" src="bower_components/deep-diff/index.js"></script>
+	<script data-main="main" src="bower_components/uri-templates/uri-templates.js"></script>
+	<script data-main="main" src="bower_components/model-factory/dist/model-factory.js"></script>
 
 or with RequireJS like:
 
