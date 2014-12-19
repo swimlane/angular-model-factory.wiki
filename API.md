@@ -128,7 +128,9 @@ module.factory('AnimalModel', function($modelFactory){
             
             // revision api
             // - $diff
-            // - $revert
+            // - $commit
+            // - $rollback
+            // - $update
         
             // example custom helper
             'getName': function(val){ 
