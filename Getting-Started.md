@@ -2,11 +2,11 @@
 
 With bower: 
 
-- `bower install model-factory --save`
+- `bower install angular-model-factory --save`
 
 or you can download from the github repo and use the 'dist' files.
 
-Bower will install `model-factory` and the dependencies; `deep-diff` and `uri-templates`.  Include these in your application either manually like:
+Bower will install `angular-model-factory` and the dependencies; `deep-diff` and `uri-templates`.  Include these in your application either manually like:
 
 	<script data-main="main" src="bower_components/deep-diff/index.js"></script>
 	<script data-main="main" src="bower_components/uri-templates/uri-templates.js"></script>
