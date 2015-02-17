@@ -1,4 +1,4 @@
-> **Note**, this wiki article is under construction and not yet complete. Please come back later
+> **Note**, this wiki article is **under construction** and not yet complete. Please come back later
 
 This article outlines the basics and most common use cases of the modelFactory.
 
@@ -35,7 +35,23 @@ This is the simplest form of defining a new modelFactory model that can be used 
 
 ### Fetching all available records
 
-- fetching all
+Executing `GET /api/v1/people` returns all of the available people. To call that endpoint using the model you can use the static method `query()` like
+
+```javascript
+function SomeController(PersonModel) {
+    var vm = this;
+    vm.people = [];
+    ...
+    PersonModel.query()
+        .then(function(peopleFromServer){
+            vm.people = peopleFromServer;
+        });
+}
+```
+
+`peopleFromServer` is a wrapped PersonModel collection.
+
+**TODO:**
 - passing filters
 
 ### Fetching a record by id
