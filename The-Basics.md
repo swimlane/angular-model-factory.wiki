@@ -73,7 +73,7 @@ function SomeController(PersonModel) {
 **TODO:**
 - passing filters
 
-### Fetching a record by id
+#### Fetching a record by id
 
 - GET `/somemodel/<id>`
 
