@@ -10,7 +10,7 @@ Bower will install `angular-model-factory` and the dependencies; `deep-diff` and
 
 	<script data-main="main" src="bower_components/deep-diff/index.js"></script>
 	<script data-main="main" src="bower_components/uri-templates/uri-templates.js"></script>
-	<script data-main="main" src="bower_components/model-factory/dist/model-factory.js"></script>
+	<script data-main="main" src="bower_components/model-factory/dist/angular-model-factory.js"></script>
 
 or with RequireJS like:
 
@@ -19,7 +19,7 @@ or with RequireJS like:
 			angular: 'bower_components/angular/angular',
 			'deep-diff': 'bower_components/deep-diff/index',
 			'uri-templates': 'bower_components/uri-templates/uri-templates',
-			'model-factory': 'bower_components/model-factory/dist/model-factory'
+			'angular-model-factory': 'bower_components/model-factory/dist/angular-model-factory'
 		},
 		shim: {
 			angular: {
@@ -28,7 +28,7 @@ or with RequireJS like:
 			'deep-diff': {
 				exports: 'DeepDiff'
 			},
-			'model-factory': [
+			'angular-model-factory': [
 				'angular',
 				'uri-templates',
 				'deep-diff'
