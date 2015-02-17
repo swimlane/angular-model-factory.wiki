@@ -75,7 +75,18 @@ function SomeController(PersonModel) {
 
 #### Fetching a record by id
 
-- GET `/somemodel/<id>`
+Calling `GET /api/v1/people/123` returns an existing person identified by id 123. To call this endpoint use the `get(..)` function.
+
+```javascript
+//-> api/v1/people/123
+PersonModel.get(id)
+    .then(function(personFromServer){
+        // personFromServer is a wrapped instance of PersonModel
+    });
+
+//-> api/v1/people/123?age=29
+PersonModel.get(id, { age: 29 });
+```
 
 #### Creating a new record
 
