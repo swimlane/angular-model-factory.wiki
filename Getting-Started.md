@@ -2,45 +2,53 @@
 
 With bower: 
 
-- `bower install angular-model-factory --save`
+```
+$ bower install angular-model-factory --save
+```
 
-or you can download from the github repo and use the 'dist' files.
+or you can download from the GitHub repo and manually include the proper files from the `dist` folder.
 
-Bower will install `angular-model-factory` and the dependencies; `deep-diff` and `uri-templates`.  Include these in your application either manually like:
+Bower will install `angular-model-factory` and the dependencies; `deep-diff` and `uri-templates`. Include these in your application either manually like:
 
-	<script data-main="main" src="bower_components/deep-diff/index.js"></script>
-	<script data-main="main" src="bower_components/uri-templates/uri-templates.js"></script>
-	<script data-main="main" src="bower_components/model-factory/dist/angular-model-factory.js"></script>
+```html
+<script data-main="main" src="bower_components/deep-diff/index.js"></script>
+<script data-main="main" src="bower_components/uri-templates/uri-templates.js"></script>
+<script data-main="main" src="bower_components/model-factory/dist/angular-model-factory.js"></script>
+```
 
 or with RequireJS like:
 
-	require.config({
-		paths: {
-			angular: 'bower_components/angular/angular',
-			'deep-diff': 'bower_components/deep-diff/index',
-			'uri-templates': 'bower_components/uri-templates/uri-templates',
-			'angular-model-factory': 'bower_components/model-factory/dist/angular-model-factory'
-		},
-		shim: {
-			angular: {
-				exports: 'angular'
-			},
-			'deep-diff': {
-				exports: 'DeepDiff'
-			},
-			'angular-model-factory': [
-				'angular',
-				'uri-templates',
-				'deep-diff'
-			]
-		}
-	});
+```javascript
+require.config({
+  paths: {
+    angular: 'bower_components/angular/angular',
+    'deep-diff': 'bower_components/deep-diff/index',
+    'uri-templates': 'bower_components/uri-templates/uri-templates',
+    'angular-model-factory': 'bower_components/model-factory/dist/angular-model-factory'
+  },
+  shim: {
+    angular: {
+      exports: 'angular'
+    },
+    'deep-diff': {
+      exports: 'DeepDiff'
+    },
+    'angular-model-factory': [
+      'angular',
+      'uri-templates',
+      'deep-diff'
+    ]
+  }
+});
+```
 
-- Add `modelFactory` to your module like:
+Add `modelFactory` as dependency to your angular module like:
 
-		var app = angular.module('myapp', ['modelFactory'])
+```javascript
+var app = angular.module('myapp', ['modelFactory'])
+```
 
-- Enjoy magic ;)
+Enjoy magic ;)
 
 
 ## Dependencies
