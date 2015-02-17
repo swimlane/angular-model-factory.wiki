@@ -4,7 +4,21 @@ This article outlines the basics and most common use cases of the modelFactory.
 
 ### Defining a `Model`
 
-- mapping with the backend
+To define a new Model create an Angular service class and inject the `$modelFactory` dependency.
+
+```javascript
+var module = angular.module('services.people', ['modelFactory']);
+
+module.factory('PersonModel', function($modelFactory){
+  return $modelFactory('api/people');
+});
+
+return module;
+```
+
+This is the simplest form of defining a new modelFactory model that can be used to interact with an API exposed at `api/people`.
+
+> **Note:** Contrary to most of the Angular style-guides it is suggested to define the name of the model in uppercase. We'll see later why.
 
 ### Model Lists/collections
 
