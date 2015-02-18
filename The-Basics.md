@@ -90,6 +90,26 @@ PersonModel.get(id, { age: 29 });
 
 #### Creating a new record
 
+```javascript
+var aPerson = new PersonModel({
+    name: 'Juri'
+});
+
+aPerson.$save();
+```
+
+`aPerson` will automatically be synched with the new values from the server. If you want more control, like displaying notifications on success/error, you can pass the optional callbacks:
+
+```javascript
+...
+aPerson.$save(
+    //success
+    function(result){ /* do something meaningful */},
+    //error
+    function(response){ /* oops, something bad happened */ }
+);
+```
+
 #### Updating an existing record
 
 #### Deleting an existing record
