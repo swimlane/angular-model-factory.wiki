@@ -54,7 +54,9 @@ More on the available static and per-instance methods in the following sections.
 
 #### Fetching all available records
 
-Executing `GET /api/v1/people` returns all of the available people. To call that endpoint using the model you can use the static method `query()` like
+**HTTP call:** `GET /api/v1/people`
+
+Use the static method `query()` like
 
 ```javascript
 function SomeController(PersonModel) {
@@ -75,7 +77,9 @@ function SomeController(PersonModel) {
 
 #### Fetching a record by id
 
-Calling `GET /api/v1/people/123` returns an existing person identified by id 123. To call this endpoint use the `get(..)` function.
+**HTTP call:** `GET /api/v1/people`
+
+Use the static method `get(...)`.
 
 ```javascript
 //-> api/v1/people/123
@@ -89,6 +93,8 @@ PersonModel.get(id, { age: 29 });
 ```
 
 #### Creating a new record
+
+**HTTP call:** `POST /api/v1/people` (containing the JSON record as payload)
 
 ```javascript
 var aPerson = new PersonModel({
@@ -112,5 +118,8 @@ aPerson.$save(
 
 #### Updating an existing record
 
+**HTTP call:** `PUT /api/v1/people/<id>` (containing the JSON record as payload)
+
 #### Deleting an existing record
 
+**HTTP call:** `DELETE /api/v1/people/<id>`
