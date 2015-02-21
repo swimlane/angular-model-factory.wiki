@@ -120,6 +120,16 @@ aPerson.$save(
 
 **HTTP call:** `PUT /api/v1/people/<id>` (containing the JSON record as payload)
 
+Updating an existing record has the same API as creating a new record. Simply call `$save()`. Internally, model-factory verifies whether the `id` property has some value greater than zero and in that case will execute a `PUT` statement rather than a `POST`.
+
+```javascript
+var aPerson = new Person({
+   id: 123,
+   name: 'Juri'
+});
+aPerson.$save();
+```
+
 #### Deleting an existing record
 
 **HTTP call:** `DELETE /api/v1/people/<id>`
