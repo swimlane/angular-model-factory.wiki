@@ -9,4 +9,4 @@
 - Pagination out of the box
 - Investigate copy/extend usage for perf
 - Fetch relationships if not present in response
-- Odd API cases like: POST api/zoo/{locationId}/{animalId}/ with data that might look like: { id: 1234, animalName: 'panda', ... }
+- Odd API cases like: `POST api/zoo/{locationId}/{animalId}/` with data that might look like: `{ id: 1234, animalName: 'panda', ... }`
