@@ -82,7 +82,7 @@ module.factory('AnimalModel', function($modelFactory){
             
             // custom methods
             'queryFood':{
-                type: 'GET',
+                method: 'GET',
                 
                 // urls inherit the base url
                 // url becomes: api/zoo/food
