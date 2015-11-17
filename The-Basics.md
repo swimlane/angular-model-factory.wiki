@@ -39,6 +39,20 @@ function SomeController(PersonModel) {
 
 More on the available static and per-instance methods in the following sections.
 
+### What you'll get out of the box
+
+First of all, there's a set of build-in functions that cover most basic use cases.
+
+Static methods are:
+
+- `PersonModel.query()` - executes a `/api/people` call and expects an array of Person as the result.
+- `PersonModel.get(123)` - executes a `/api/people/123` call and expects a single instance of a Person.
+
+Per-instance methods are:
+
+- `somePerson.$save()` - executes a `POST /api/people` or `PUT /api/people/{id}` depending on whether we have a new or an existing model (id property is > 0). The body contains the JSON serialized data.
+- `somePerson.$destroy()` - executes a `DELETE /api/people/{id}` having no data in the body. The intent is obviously to permanently delete a person.
+
 ### Model Lists/collections
 
 - about the concept of model lists
