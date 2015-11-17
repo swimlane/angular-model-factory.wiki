@@ -1,21 +1,3 @@
-#### Example Definitions
-
-**Simple**
-
-A basic model definition.
-
-```javascript
-var module = angular.module('services.zoo', ['modelFactory']);
-
-module.factory('AnimalModel', function($modelFactory){
-  return $modelFactory('api/zoo');
-});
-
-return module;
-```
-
-**Advanced**
-
 A advanced definition that demonstrates all scenarios.
 
 ```javascript
