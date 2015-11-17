@@ -1,14 +1,20 @@
 ## Installing
 
-With bower: 
+Model-factory can be installed either through [npm](https://www.npmjs.com/package/angular-model-factory)..
+
+```
+$ npm install angular-model-factory --save
+```
+
+..or Bower
 
 ```
 $ bower install angular-model-factory --save
 ```
 
-or you can download from the GitHub repo and manually include the proper files from the `dist` folder.
+or you can fork our GitHub repo and manually include the proper files from the `dist` folder. **Note**, the `dist` folder is in our `latest` branch.
 
-Bower will install `angular-model-factory` and the dependencies; `deep-diff` and `uri-templates`. Include these in your application either manually like:
+The distribution packages will install `angular-model-factory` and the dependencies; `deep-diff` and `uri-templates`. Include these in your application. Bower example:
 
 ```html
 <script data-main="main" src="bower_components/deep-diff/index.js"></script>
@@ -48,11 +54,17 @@ Add `modelFactory` as dependency to your angular module like:
 var app = angular.module('myapp', ['modelFactory'])
 ```
 
+
+## Configure apiPrefix
+
+You can configure the API prefix to be used with modelFactory.
+
+```javascript
+angular
+  .module('myapp', ['modelFactory'])
+  .config(function($modelFactoryProvider) {
+    $modelFactoryProvider.defaultOptions.prefix = 'api/v1';
+  });
+```
+
 Enjoy magic ;)
-
-
-## Dependencies
-
-- Angular >= 1.3
-- deep-diff
-- uri-templates
