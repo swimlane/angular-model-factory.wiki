@@ -53,97 +53,15 @@ Per-instance methods are:
 - `somePerson.$save()` - executes a `POST /api/people` or `PUT /api/people/{id}` depending on whether we have a new or an existing model (id property is > 0). The body contains the JSON serialized data.
 - `somePerson.$destroy()` - executes a `DELETE /api/people/{id}` having no data in the body. The intent is obviously to permanently delete a person.
 
-### Model Lists/collections
-
-- about the concept of model lists
-- benefits
-
-### Communicating with the REST api
-
-#### Configuring model-factory
-
-- defining an api prefix
-- about stripTrailingSlashes
-- ...
-
-#### Fetching all available records
-
-**HTTP call:** `GET /api/v1/people`
-
-Use the static method `query()` like
+All of these methods are promise based:
 
 ```javascript
-function SomeController(PersonModel) {
-    var vm = this;
-    vm.people = [];
-    ...
-    PersonModel.query()
-        .then(function(peopleFromServer){
-            vm.people = peopleFromServer;
-        });
-}
+var somePerson.$save()
+   .then(function(result) {
+      // the saved person, although it is automatically updated
+      // onto the existing somePerson instance.
+   })
+   .catch(function(){
+      // something bad happened and you may want to tell the user
+   });
 ```
-
-`peopleFromServer` is a wrapped PersonModel collection.
-
-**TODO:**
-- passing filters
-
-#### Fetching a record by id
-
-**HTTP call:** `GET /api/v1/people`
-
-Use the static method `get(...)`.
-
-```javascript
-//-> api/v1/people/123
-PersonModel.get(id)
-    .then(function(personFromServer){
-        // personFromServer is a wrapped instance of PersonModel
-    });
-
-//-> api/v1/people/123?age=29
-PersonModel.get(id, { age: 29 });
-```
-
-#### Creating a new record
-
-**HTTP call:** `POST /api/v1/people` (containing the JSON record as payload)
-
-```javascript
-var aPerson = new PersonModel({
-    name: 'Juri'
-});
-
-aPerson.$save();
-```
-
-`aPerson` will automatically be synched with the new values from the server. If you want more control, like displaying notifications on success/error, you can pass the optional callbacks:
-
-```javascript
-...
-aPerson.$save(
-    //success
-    function(result){ /* do something meaningful */},
-    //error
-    function(response){ /* oops, something bad happened */ }
-);
-```
-
-#### Updating an existing record
-
-**HTTP call:** `PUT /api/v1/people/<id>` (containing the JSON record as payload)
-
-Updating an existing record has the same API as creating a new record. Simply call `$save()`. Internally, model-factory verifies whether the `id` property has some value greater than zero and in that case will execute a `PUT` statement rather than a `POST`.
-
-```javascript
-var aPerson = new Person({
-   id: 123,
-   name: 'Juri'
-});
-aPerson.$save();
-```
-
-#### Deleting an existing record
-
-**HTTP call:** `DELETE /api/v1/people/<id>`
