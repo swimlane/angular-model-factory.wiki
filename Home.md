@@ -17,7 +17,7 @@ function PersonController(PersonModel) {
    var vm = this;
    vm.people = [];
 
-   PersonModel.query().then(function(result) }
+   PersonModel.query().then(function(result) {
       // you'll get a list of people
       vm.people = result;
    });
